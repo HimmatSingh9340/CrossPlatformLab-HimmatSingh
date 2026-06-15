@@ -1,0 +1,48 @@
+## YAML Template.
+---
+
+name: Multi-OS Testing - Himmat Singh
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Testing message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS information
+        run: uname -a
+
+      - name: Create Ubuntu test file
+        run: echo "Ubuntu test by Himmat Singh" > test-ubuntu.txt
+
+      - name: Display Ubuntu file contents
+        run: cat test-ubuntu.txt
+
+      - name: Complete Ubuntu tests
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Testing message
+        run: echo "Testing on Windows..."
+
+      - name: Display OS information
+        run: systeminfo
+
+      - name: Create Windows test file
+        run: echo "Windows test by Himmat Singh" > test-windows.txt
+
+      - name: Display Windows file contents
+        run: type test-windows.txt
+
+      - name: Complete Windows tests
+        run: echo "Windows tests completed"
